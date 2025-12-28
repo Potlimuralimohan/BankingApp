@@ -1,0 +1,24 @@
+package com.example.BankingApp.Entity;
+
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Table(name = "accounts")
+@Entity
+
+@NoArgsConstructor
+@AllArgsConstructor
+public class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)//Automatically increment the primary key
+    private Long id;
+    @Column(name = "account_holder_name")
+    private String accountHolderName;
+    private double balance;
+}
